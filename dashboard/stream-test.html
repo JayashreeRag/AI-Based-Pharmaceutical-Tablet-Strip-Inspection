@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>ESP32-CAM Stream Test</title>
+  <style>
+    body { background: #000; display: flex; align-items: center; justify-content: center; height: 100vh; margin: 0; }
+    img { max-width: 100%; border: 2px solid #4ade80; }
+    p { color: white; text-align: center; font-family: sans-serif; }
+  </style>
+</head>
+<body>
+  <div>
+    <p>ESP32-CAM Live Stream Test</p>
+    <img src="http://10.154.204.50:81/stream" alt="ESP32 Stream"
+         onerror="this.nextElementSibling.textContent='❌ Stream failed to load'"
+         onload="this.nextElementSibling.textContent='✅ Stream loaded'" />
+    <p id="status">Loading stream...</p>
+  </div>
+</body>
+</html>

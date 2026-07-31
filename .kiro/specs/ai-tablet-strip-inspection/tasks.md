@@ -12,7 +12,7 @@ immediately after the code they exercise.
 
 ## Tasks
 
-- [~] 1. Set up project structure and testing framework
+- [ ] 1. Set up project structure and testing framework
   - Create directory layout: `lambda/`, `dashboard/`, `tests/unit/`, `tests/property/`, `tests/integration/`
   - Add `lambda/requirements.txt` with pinned dependencies (`requests==2.32.3`, `Pillow==10.4.0`)
   - Add `tests/requirements-test.txt` with `pytest`, `hypothesis`, `pytest-mock`
@@ -134,8 +134,8 @@ immediately after the code they exercise.
     - `test_http_5xx_raises_api_error` — mock returning 503 → `RoboflowAPIError(503)`
     - _Requirements: 3.5, 8.2_
 
-- [ ] 7. Implement the Lambda handler
-  - [-] 7.1 Implement `lambda/handler.py`
+- [x] 7. Implement the Lambda handler
+  - [x] 7.1 Implement `lambda/handler.py`
     - Implement `lambda_handler(event, context)` as the AWS Lambda entry point
     - Extract the JSON body from the API Gateway proxy event (payload format version 2.0); return 400 `{"error": "Missing required field: image"}` if `image` key absent
     - Call `validate_image(image_b64)` from `image_validator`; return 400 with `ValidationError` message on failure
@@ -165,17 +165,17 @@ immediately after the code they exercise.
     - Assert output `detections` array has exactly N items, each containing all six required fields
     - **Validates: Requirements 3.4, 4.5**
 
-- [~] 8. Checkpoint — Lambda unit and property tests
+- [ ] 8. Checkpoint — Lambda unit and property tests
   - Ensure all Lambda unit tests and property tests pass. Ask the user if any questions arise.
 
 - [ ] 9. Configure AWS infrastructure
-  - [~] 9.1 Create Lambda deployment package and function definition
+  - [ ] 9.1 Create Lambda deployment package and function definition
     - Write a `deploy/package.sh` (or `Makefile` target) that installs `lambda/requirements.txt` into a staging directory and zips it with the Lambda source files
     - Define the Lambda function with runtime `python3.12`, handler `handler.lambda_handler`, memory 256 MB, timeout 25 s
     - Declare environment variables `ROBOFLOW_API_KEY`, `ROBOFLOW_MODEL_ID=ai-tablet-strip-inspection-g5vgi/1`, `ROBOFLOW_API_URL=https://detect.roboflow.com`
     - _Requirements: 3.7, 8.5, 8.6_
 
-  - [~] 9.2 Create API Gateway HTTP API v2 definition
+  - [ ] 9.2 Create API Gateway HTTP API v2 definition
     - Define an HTTP API with a single route `POST /inspect` backed by Lambda proxy integration (payload format version 2.0)
     - Set integration timeout to 29 s so that API Gateway returns 504 if Lambda exceeds this window
     - Enable 6 MB payload limit (default HTTP API limit)
@@ -183,75 +183,75 @@ immediately after the code they exercise.
     - _Requirements: 2.1, 2.2, 2.4, 2.5, 2.6_
 
 - [ ] 10. Implement the web dashboard
-  - [~] 10.1 Create `dashboard/index.html`
+  - [ ] 10.1 Create `dashboard/index.html`
     - Layout: header, file-upload control (accept `image/jpeg,image/png`), submit button, loading spinner, results panel (status badge, defect type, confidence, canvas), error panel, history sidebar
     - Wire up `<canvas id="inspection-canvas">` and `<div id="error-panel">` with appropriate ARIA roles and labels
     - Include `<script src="app.js">` and `<link rel="stylesheet" href="style.css">`
     - _Requirements: 5.1, 5.3, 6.1, 6.2, 6.3, 6.4, 6.5, 7.7_
 
-  - [~] 10.2 Create `dashboard/style.css`
+  - [ ] 10.2 Create `dashboard/style.css`
     - Style status badge: green background for Pass, red for Fail
     - Position `#error-panel` at top of viewport so it is visible without scrolling
     - Style scrollable history list, empty-state message, thumbnail images, loading spinner, and disabled submit state
     - _Requirements: 6.1, 8.3_
 
-  - [~] 10.3 Implement `FileValidator` in `dashboard/app.js`
+  - [ ] 10.3 Implement `FileValidator` in `dashboard/app.js`
     - `validate(file)` checks MIME type (`image/jpeg` or `image/png`), size ≤ 6 MB, and size > 0; returns `null` on success or an error string on failure
     - Wires to the file input `change` event to show/hide inline error before submission
     - _Requirements: 5.1, 5.4, 5.5, 5.6_
 
-  - [~] 10.4 Implement `ImageEncoder` in `dashboard/app.js`
+  - [ ] 10.4 Implement `ImageEncoder` in `dashboard/app.js`
     - `encode(file) -> Promise<string>` wraps `FileReader.readAsDataURL`, strips the `data:...;base64,` prefix, and returns the raw base64 string
     - _Requirements: 5.2_
 
-  - [~] 10.5 Implement `ApiClient` in `dashboard/app.js`
+  - [ ] 10.5 Implement `ApiClient` in `dashboard/app.js`
     - `post(imageB64) -> Promise<object>` sends `fetch('POST', '/inspect', {image: imageB64})`
     - On non-2xx response, extracts `response.error` if parseable; otherwise sets fallback message `"An unexpected error occurred. Please try again."`
     - Returns resolved value on 2xx or throws an enriched Error with `.message` set to the extracted error string
     - _Requirements: 5.2, 5.8, 8.3, 8.4_
 
-  - [~] 10.6 Implement `ResultRenderer` in `dashboard/app.js`
+  - [ ] 10.6 Implement `ResultRenderer` in `dashboard/app.js`
     - `render(result, imageDataUrl)` sets status badge text/colour, displays `defect_type` when status is Fail, formats `confidence` as percentage to one decimal place
     - Draws bounding boxes on `<canvas>` scaled to the displayed image dimensions, labelling each box with `class` and `confidence`
     - _Requirements: 6.1, 6.2, 6.3, 6.4_
 
-  - [~] 10.7 Implement `HistoryManager` in `dashboard/app.js`
+  - [ ] 10.7 Implement `HistoryManager` in `dashboard/app.js`
     - Maintains an in-memory array (max 50); `add(record)` prepends and discards the oldest when limit is exceeded
     - `render()` writes the history list to the DOM, most-recent first; shows empty-state message when array is empty
     - `select(id)` retrieves the record and calls `ResultRenderer.render()` only when no in-flight request is active
     - Clears on page reload (no `localStorage`)
     - _Requirements: 7.1, 7.2, 7.3, 7.4, 7.5, 7.6, 7.7_
 
-  - [~] 10.8 Implement `ErrorPanel` in `dashboard/app.js`
+  - [ ] 10.8 Implement `ErrorPanel` in `dashboard/app.js`
     - `show(message)` sets `#error-panel` content and makes it visible; `hide()` clears and hides it
     - Falls back to `"An unexpected error occurred. Please try again."` when message is empty
     - _Requirements: 8.3, 8.4_
 
-  - [~] 10.9 Wire main submit flow in `dashboard/app.js`
+  - [ ] 10.9 Wire main submit flow in `dashboard/app.js`
     - On submit: call `FileValidator.validate()` → if error, call `ErrorPanel.show()` and abort
     - Disable submit button and show loading spinner
     - Call `ImageEncoder.encode()` → `ApiClient.post()` → on success call `ResultRenderer.render()` and `HistoryManager.add()`; on error call `ErrorPanel.show()`
     - Re-enable submit button and hide spinner in `finally` block
     - _Requirements: 5.2, 5.3, 5.7, 5.8_
 
-- [~] 11. Checkpoint — dashboard smoke test
+- [ ] 11. Checkpoint — dashboard smoke test
   - Open `dashboard/index.html` in a browser and verify: file upload, loading state, Pass/Fail rendering, bounding-box canvas overlay, error panel visibility, and history list behavior. Ask the user if any questions arise.
 
 - [ ] 12. Implement ESP32-CAM firmware
-  - [~] 12.1 Create `firmware/tablet_inspection/tablet_inspection.ino`
+  - [ ] 12.1 Create `firmware/tablet_inspection/tablet_inspection.ino`
     - Include `WiFi.h`, `HTTPClient.h`, `esp_camera.h`, `base64.h`
     - Declare constants: `WIFI_SSID`, `WIFI_PASSWORD`, `API_ENDPOINT`, `WIFI_MAX_RETRIES=3`, `WIFI_RETRY_DELAY_MS=5000`, `CAPTURE_INTERVAL_MS=30000`
     - Implement `connectWiFi()` with up to 3 retry attempts, 5 s delay between attempts; set LED yellow on error state
     - _Requirements: 1.1, 1.6_
 
-  - [~] 12.2 Implement camera capture and base64 encoding in firmware
+  - [ ] 12.2 Implement camera capture and base64 encoding in firmware
     - Call `esp_camera_init()` with QVGA (640×480) or higher frame size
     - Implement `captureImage() -> camera_fb_t*` triggered by button press (`digitalRead`) or 30 s timer
     - Base64-encode the JPEG frame buffer using `base64.h` encode function
     - Free the frame buffer immediately after encoding to reclaim PSRAM
     - _Requirements: 1.2, 1.3_
 
-  - [~] 12.3 Implement HTTP transmission and LED feedback in firmware
+  - [ ] 12.3 Implement HTTP transmission and LED feedback in firmware
     - Implement `sendImage(String b64)` using `HTTPClient`; set `Content-Type: application/json`; POST `{"image":"<b64>"}`
     - Parse JSON response to extract `status` field; illuminate green LED for `"Pass"`, red LED for `"Fail"`
     - On HTTP status outside 2xx: log status code to Serial (115200 baud) and illuminate yellow LED
@@ -259,7 +259,7 @@ immediately after the code they exercise.
     - _Requirements: 1.3, 1.4, 1.5, 1.7_
 
 - [ ] 13. Implement integration tests
-  - [~] 13.1 Create `tests/integration/test_lambda_integration.py`
+  - [ ] 13.1 Create `tests/integration/test_lambda_integration.py`
     - `test_e2e_pass_image` — POST a known-good strip image (or minimal valid JPEG fixture) → assert HTTP 200 and `status == "Pass"`
     - `test_e2e_fail_missing` — POST a strip image fixture annotated with a Missing class → assert HTTP 200, `status == "Fail"`, `defect_type == "Missing Tablet"`
     - `test_e2e_no_image_field` — POST `{}` to the Lambda handler directly → assert 400 with `error` field
@@ -271,7 +271,7 @@ immediately after the code they exercise.
     - `test_e2e_oversized` — construct a base64-encoded byte sequence > 5 MB with valid JPEG magic bytes and POST it → assert 400 with `"5 MB"` in error message
     - _Requirements: 3.6_
 
-- [~] 14. Final checkpoint — full test suite
+- [ ] 14. Final checkpoint — full test suite
   - Run `pytest tests/` and confirm all unit, property, and integration tests pass with zero failures. Ask the user if any questions arise.
 
 ---
