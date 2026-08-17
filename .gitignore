@@ -1,0 +1,35 @@
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Pytest
+.pytest_cache/
+
+# Lambda dependencies (rebuilt with pip)
+lambda/package/
+
+# Lambda ZIP files
+lambda/*.zip
+
+# Unwanted dashboard files
+dashboard/dash.zip.zip
+dashboard/stream-test.html
+
+# Kiro IDE internal files
+.kiro/
+
+# VSCode
+.vscode/
+
+# Environment
+.env
+*.env
+
+# Windows
+Thumbs.db
+desktop.ini
+
+# macOS
+.DS_Store
